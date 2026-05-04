@@ -3,11 +3,7 @@
 # ========================================
 
 # Build output
-backend/target/
-*.jar
-
-# Maven wrapper (KEEP wrapper files, ignore only jar inside backend if needed)
-backend/.mvn/wrapper/maven-wrapper.jar
+**/target/
 
 # Logs
 *.log
@@ -17,7 +13,7 @@ backend/.mvn/wrapper/maven-wrapper.jar
 # ========================================
 
 # Node dependencies
-frontend/node_modules/
+**/node_modules/
 
 # Angular build output
 frontend/dist/
@@ -26,8 +22,7 @@ frontend/tmp/
 frontend/bazel-out/
 
 # Angular cache
-frontend/.angular/
-.angular/cache/
+**/.angular/
 
 # Test / coverage
 frontend/coverage/
@@ -57,13 +52,13 @@ frontend/coverage/
 !.vscode/extensions.json
 
 # Eclipse / STS
-backend/.classpath
-backend/.project
-backend/.settings/
-backend/.apt_generated
-backend/.factorypath
-backend/.springBeans
-backend/.sts4-cache
+.classpath
+.project
+.settings/
+.apt_generated
+.factorypath
+.springBeans
+.sts4-cache
 
 # ========================================
 # OS Files
