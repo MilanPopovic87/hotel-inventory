@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { API } from '../config/api.config';
 import { LoginResponse } from '../models/login-response';
 import { Router } from '@angular/router';
+import { ChatService } from './chat.service';
 
 @Injectable({
   providedIn: 'root',
@@ -20,6 +21,7 @@ export class UserService {
   constructor(
     private http: HttpClient,
     private router: Router,
+    private chatService: ChatService,
   ) {
     this.restoreFromStorage();
   }
@@ -55,6 +57,7 @@ export class UserService {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     this.currentUser.set(null);
+    this.chatService.clear();
     this.router.navigate(['/login']);
   }
 

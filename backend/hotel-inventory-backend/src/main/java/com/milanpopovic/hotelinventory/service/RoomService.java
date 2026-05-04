@@ -33,6 +33,10 @@ public class RoomService {
                 ));
     }
 
+    public long countAvailableRooms() {
+        return roomRepository.countByAvailableTrue();
+    }
+
     public Room saveRoom(Room room) {
         // Find room with the same name
         Optional<Room> existingRoom = roomRepository.findByName(room.getName());

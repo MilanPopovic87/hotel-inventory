@@ -22,6 +22,9 @@
   <a *ngIf="userService.isAdmin()" mat-button routerLink="/admin" routerLinkActive="active">
     Admin
   </a>
+
+  <a mat-button routerLink="/chat" routerLinkActive="active"> AI Chat </a>
+
   <!-- Show login only if NOT logged in -->
   <a *ngIf="!userService.isLoggedIn()" mat-button routerLink="/login" routerLinkActive="active">
     Login

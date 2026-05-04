@@ -81,8 +81,36 @@ ng serve
 - **Frontend:** Angular, Angular Material, TypeScript
 - **Backend:** Spring Boot, Spring Data JPA, Hibernate
 - **Database:** MySQL
+- **AI:** Spring AI, Ollama (local LLM)
 - **Build tools:** Maven, Angular CLI
 - **DevOps:** Docker, Docker Compose, Jenkins, GitHub Webhooks
+
+
+---
+
+## AI Assistant (Optional Feature)
+
+The application includes an **AI-powered assistant** integrated into the backend using **Spring AI**.
+
+### Features
+
+- Answers questions about **rooms and bookings**
+- Uses **live database context** (no hardcoded data)
+- Supports **conversation memory**
+- Respects **user roles and permissions**
+
+### Architecture
+
+- Built with **Spring AI + Ollama (local LLM)**
+- Context dynamically fetched from database
+- Conversation history stored for better responses
+
+### Notes
+
+- AI is **optional and disabled by default**
+- Application works fully without AI
+- Runs locally (no API key required)
+
 
 ## Notes
 
@@ -136,13 +164,28 @@ Tests focus on **business logic and security**, with mocked dependencies for iso
 
 The application is fully containerized using Docker and Docker Compose.
 
-**Services:**
+### Services
 
-- **Frontend** – Angular application served via Nginx
-- **Backend** – Spring Boot REST API
-- **Database** – MySQL
+- **Frontend** – Angular app (exposed on port 3000)
+- **Backend** – Spring Boot API (internal)
+- **Database** – MySQL (internal)
+- **Ollama (AI - optional)** – Local AI runtime (auto-downloads model)
 
-The services communicate through an internal Docker network. Only the frontend is exposed to the host machine.
+---
+
+## Run without AI
+
+docker compose up --build
+- Starts frontend, backend, and database  
+- AI is disabled  
+- Faster startup  
+
+## Run with AI
+
+docker compose -f docker-compose.yml -f docker-compose.ai.yml --profile ai up --build
+- Starts Ollama automatically  
+- AI model (`llama3:8b`) is downloaded on container startup  
+- No manual setup required  
 
 **Architecture:**
 
@@ -150,17 +193,14 @@ The services communicate through an internal Docker network. Only the frontend i
 Browser
    │
    ▼
-   Frontend (Angular + Nginx) → http://localhost:3000
-       │
-       ▼
-       Spring Boot Backend API → internal Docker network
-           │
-           ▼
-           MySQL Database → internal Docker network
+Frontend (Angular + Nginx) → http://localhost:3000
+   │
+   ▼
+Backend (Spring Boot API)
+   │
+   ├── MySQL Database
+   └── Ollama (AI - optional)
 ```
-
-Run the application:
-docker compose up --build
 
 Access the app: [http://localhost:3000](http://localhost:3000)
 

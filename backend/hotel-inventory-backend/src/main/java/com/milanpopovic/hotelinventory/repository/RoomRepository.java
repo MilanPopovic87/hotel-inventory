@@ -8,4 +8,6 @@ import java.util.Optional;
 public interface RoomRepository extends JpaRepository<Room, Long> {
 
     Optional<Room> findByName(String name);
+
+    long countByAvailableTrue(); // counts available rooms
 }

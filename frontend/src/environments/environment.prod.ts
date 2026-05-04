@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiBaseUrl: 'https://your-domain.com/api',
+  apiBaseUrl: '/api', // relative path
 };
