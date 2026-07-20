@@ -82,21 +82,16 @@ public class UserService {
         // - Create: password is required
         // - Update: password optional
         //   - If password blank => keep old password
-        //   - If password provided => encode it (unless already encoded)
+        //   - If password provided => encode it
 
         if (user.getPassword() != null && !user.getPassword().isBlank()) {
 
-            // If frontend sends plain password → encode it
-            // If frontend accidentally sends already encoded BCrypt hash → don't encode again
-            // BCrypt hashes usually start with "$2a$", "$2b$", "$2y$"
-            if (!user.getPassword().startsWith("$2")) {
+            // New password provided
                 user.setPassword(passwordEncoder.encode(user.getPassword()));
-            }
 
         } else {
 
             // Password is missing/blank
-
             if (user.getId() == null) {
                 // Creating a new user without a password is not allowed
                 throw new ResponseStatusException(

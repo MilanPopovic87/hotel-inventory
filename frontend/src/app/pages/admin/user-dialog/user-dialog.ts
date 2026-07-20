@@ -60,9 +60,9 @@ export class UserDialog {
 
     const user: User = { ...this.data.user, ...this.userForm.value };
 
-    // If editing and password is empty → keep old password
+    // If editing and password is empty → keep old password(from backend)
     if (this.data.user && !this.userForm.value.password) {
-      user.password = this.data.user.password;
+      delete user.password;
     }
 
     this.saveUser(user).subscribe({
